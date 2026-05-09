@@ -1,0 +1,69 @@
+class PracticeResult {
+  final String sentence;
+  final String spoken;
+  final double score;
+  final DateTime timestamp;
+
+  PracticeResult({
+    required this.sentence,
+    required this.spoken,
+    required this.score,
+    required this.timestamp,
+  });
+}
+
+class ProgressService {
+  // ===============================
+  // INTERNAL STATE (SINGLETON STYLE)
+  // ===============================
+  static int _totalPractice = 0;
+  static double _totalScore = 0;
+  static final List<PracticeResult> _history = [];
+
+  // ===============================
+  // GETTERS
+  // ===============================
+  int get totalPractice => _totalPractice;
+
+  double get averageScore {
+    if (_totalPractice == 0) return 0;
+    return _totalScore / _totalPractice;
+  }
+
+  List<PracticeResult> get history => List.unmodifiable(_history);
+
+  // ===============================
+  // SAVE PRACTICE RESULT
+  // ===============================
+  void savePracticeResult({
+    required String sentence,
+    required String spoken,
+    required double score,
+  }) {
+    _totalPractice++;
+    _totalScore += score;
+
+    _history.add(
+      PracticeResult(
+        sentence: sentence,
+        spoken: spoken,
+        score: score,
+        timestamp: DateTime.now(),
+      ),
+    );
+
+    // batasi history agar tidak tumbuh tak terbatas
+    if (_history.length > 50) {
+      _history.removeAt(0);
+    }
+  }
+
+  // ===============================
+  // RESET (OPTIONAL ƒ?" FOR DEBUG)
+  // ===============================
+  void resetProgress() {
+    _totalPractice = 0;
+    _totalScore = 0;
+    _history.clear();
+  }
+}

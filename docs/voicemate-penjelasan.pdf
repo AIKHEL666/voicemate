@@ -1,0 +1,280 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 4935 >>
+stream
+BT
+/F1 11 Tf
+72 760 Td
+(VoiceMate - Penjelasan Proyek) Tj
+ET
+BT
+/F1 11 Tf
+72 746 Td
+(Alur Aplikasi) Tj
+ET
+BT
+/F1 11 Tf
+72 732 Td
+(main.dart: init Firebase, muat progres lokal \(ProgressService.ensureInitialized\(\)\), muat) Tj
+ET
+BT
+/F1 11 Tf
+72 718 Td
+(preferensi tema, lalu jalankan VoiceMateApp dengan tema terang/gelap kustom.) Tj
+ET
+BT
+/F1 11 Tf
+72 704 Td
+(auth_gate.dart: pantau FirebaseAuth.authStateChanges\(\); login -> MainNavigation, belum login ->) Tj
+ET
+BT
+/F1 11 Tf
+72 690 Td
+(LoginScreen.) Tj
+ET
+BT
+/F1 11 Tf
+72 676 Td
+(login_screen.dart: form masuk/daftar \(cek kekuatan password\), update display name setelah) Tj
+ET
+BT
+/F1 11 Tf
+72 662 Td
+(signup, opsi "Lanjut sebagai tamu" \(anonymous\), UI kartu kaca + toggle tema.) Tj
+ET
+BT
+/F1 11 Tf
+72 648 Td
+(main_navigation.dart: bottom nav 4 tab \(Practice, Path, Listen, Progress\) via IndexedStack agar) Tj
+ET
+BT
+/F1 11 Tf
+72 634 Td
+(state tersimpan.) Tj
+ET
+BT
+/F1 11 Tf
+72 620 Td
+(Layar & Fitur Utama) Tj
+ET
+BT
+/F1 11 Tf
+72 606 Td
+(practice_screen.dart: latihan bicara \(speech_to_text + flutter_tts\); skoring similarity,) Tj
+ET
+BT
+/F1 11 Tf
+72 592 Td
+(analisis kata-per-kata \(WordAnalysis\), tips kata belum terucap \(AiCoachService\), feedback) Tj
+ET
+BT
+/F1 11 Tf
+72 578 Td
+(pendek Gemini API \(AiFeedbackService\). Simpan ke ProgressService, tingkatkan streak) Tj
+ET
+BT
+/F1 11 Tf
+72 564 Td
+(\(StreakService\), cek badge baru \(BadgeService\), hitung level \(LevelService\), unlock path) Tj
+ET
+BT
+/F1 11 Tf
+72 550 Td
+(berikutnya; mode sequence dari TrainingPathService, Next/Previous, dialog level-up/badge.) Tj
+ET
+BT
+/F1 11 Tf
+72 536 Td
+(training_screen.dart: daftar jalur TrainingPathService.getTrainingPath\(\); lock jika) Tj
+ET
+BT
+/F1 11 Tf
+72 522 Td
+(ProgressService.isPathUnlocked false; tap buka PracticeScreen sequence.) Tj
+ET
+BT
+/F1 11 Tf
+72 508 Td
+(listening_game_screen.dart: game dengar; TTS prompt/options, pilih audio benar, hasil + hint,) Tj
+ET
+BT
+/F1 11 Tf
+72 494 Td
+(progres round \(ListeningGameService\).) Tj
+ET
+BT
+/F1 11 Tf
+72 480 Td
+(progress_screen.dart: profil & progres; header logout/toggle tema/info level; Tab Profile) Tj
+ET
+BT
+/F1 11 Tf
+72 466 Td
+(\(level, progres LevelProgressBar, statistik _GlassStat, riwayat ProgressService.history, dialog) Tj
+ET
+BT
+/F1 11 Tf
+72 452 Td
+(level target\); Tab Achievements \(kartu stat poin/avg/level/practice, placeholder snackbar\); Tab) Tj
+ET
+BT
+/F1 11 Tf
+72 438 Td
+(Leaderboard \(placeholder\); edit nama \(update Firebase + simpan lokal SharedPreferences\) dan) Tj
+ET
+BT
+/F1 11 Tf
+72 424 Td
+(ganti foto profil \(Firebase Storage\).) Tj
+ET
+BT
+/F1 11 Tf
+72 410 Td
+(Services & Logika Pendukung) Tj
+ET
+BT
+/F1 11 Tf
+72 396 Td
+(progress_service.dart: singleton simpan total latihan, total skor, history \(<=50\), max path) Tj
+ET
+BT
+/F1 11 Tf
+72 382 Td
+(unlock; SharedPreferences.) Tj
+ET
+BT
+/F1 11 Tf
+72 368 Td
+(training_service.dart: daftar statis TrainingPathItem \(title, sentence, minLevel\).) Tj
+ET
+BT
+/F1 11 Tf
+72 354 Td
+(level_service.dart: ambang level \(Beginner->Fluent\), hitung level & progres ke level) Tj
+ET
+BT
+/F1 11 Tf
+72 340 Td
+(berikutnya.) Tj
+ET
+BT
+/F1 11 Tf
+72 326 Td
+(badge_service.dart + achievement_badge.dart: definisi badge dan cek unlock \(first practice, 5) Tj
+ET
+BT
+/F1 11 Tf
+72 312 Td
+(practice, avg>=90\).) Tj
+ET
+BT
+/F1 11 Tf
+72 298 Td
+(ai_coach_service.dart: deteksi kata target belum diucap, beri saran; semua terucap -> pujian.) Tj
+ET
+BT
+/F1 11 Tf
+72 284 Td
+(ai_feedback_service.dart: panggil Gemini gemini-2.0-flash-001 via HTTP \(butuh API key valid\)) Tj
+ET
+BT
+/F1 11 Tf
+72 270 Td
+(untuk feedback 1 kalimat.) Tj
+ET
+BT
+/F1 11 Tf
+72 256 Td
+(word_analysis_service.dart: kesamaan kata sederhana \(matching karakter awal\) untuk skor per) Tj
+ET
+BT
+/F1 11 Tf
+72 242 Td
+(kata.) Tj
+ET
+BT
+/F1 11 Tf
+72 228 Td
+(streak_service.dart: hitung streak harian berdasarkan tanggal terakhir latihan.) Tj
+ET
+BT
+/F1 11 Tf
+72 214 Td
+(listening_game_service.dart: bank soal listening \(prompt, options, jawaban benar, hint,) Tj
+ET
+BT
+/F1 11 Tf
+72 200 Td
+(promptAsAudio\).) Tj
+ET
+BT
+/F1 11 Tf
+72 186 Td
+(UI/Utilitas & Widget) Tj
+ET
+BT
+/F1 11 Tf
+72 172 Td
+(ui_palette.dart: warna dan gradient utama \(biru/ungu, background terang\).) Tj
+ET
+BT
+/F1 11 Tf
+72 158 Td
+(theme_controller.dart: simpan/muat mode tema ke SharedPreferences; themeController global.) Tj
+ET
+BT
+/F1 11 Tf
+72 144 Td
+(theme_toggle.dart: tombol AppBar siklus terang->gelap->ikut sistem.) Tj
+ET
+BT
+/F1 11 Tf
+72 130 Td
+(level_progress_bar.dart, level_up_dialog.dart, badge_unlock_dialog.dart, welcome_header.dart:) Tj
+ET
+BT
+/F1 11 Tf
+72 116 Td
+(komponen progres, dialog level/badge, sapaan.) Tj
+ET
+BT
+/F1 11 Tf
+72 102 Td
+(Tips presentasi: jelaskan alur login -> auth gate -> main nav -> tiap tab \(Practice AI+scoring,) Tj
+ET
+BT
+/F1 11 Tf
+72 88 Td
+(Path berurutan, Listening game, Progress profil/stats\), tutup dengan penyimpanan lokal +) Tj
+ET
+BT
+/F1 11 Tf
+72 74 Td
+(Firebase \(auth/storage\) + Gemini untuk feedback AI.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000005228 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+5298
+%%EOF

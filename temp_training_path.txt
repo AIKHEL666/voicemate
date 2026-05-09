@@ -1,0 +1,39 @@
+class TrainingPathItem {
+  final String title;
+  final String sentence;
+  final int minLevel;
+
+  TrainingPathItem({
+    required this.title,
+    required this.sentence,
+    required this.minLevel,
+  });
+}
+
+class TrainingPathService {
+  /// 🔥 STATIC supaya bisa dipanggil langsung
+  static List<TrainingPathItem> getTrainingPath() {
+    return [
+      TrainingPathItem(
+        title: "Basic Greeting",
+        sentence: "Hello, how are you?",
+        minLevel: 1,
+      ),
+      TrainingPathItem(
+        title: "Daily Conversation",
+        sentence: "I would like a cup of coffee please",
+        minLevel: 2,
+      ),
+      TrainingPathItem(
+        title: "Pronunciation Focus",
+        sentence: "I want to improve my English pronunciation",
+        minLevel: 3,
+      ),
+      TrainingPathItem(
+        title: "Advanced Sentence",
+        sentence: "Consistency is the key to mastering pronunciation",
+        minLevel: 4,
+      ),
+    ];
+  }
+}
